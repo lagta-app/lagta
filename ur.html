@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagta — صحیح سواری کی پیشکش خودکار قبول کریں</title>
+<meta name="description" content="Lagta ڈرائیوروں کو ان کے اپنے اصولوں سے صحیح سواری کی پیشکش خودکار طور پر قبول کرنے میں مدد دیتا ہے۔">
+<style>
+  :root{
+    --green:#006C47; --green-d:#00552f; --mint:#74F3AF; --amber:#B65C00;
+    --bg:#f6f8f6; --card:#fff; --ink:#15231c; --muted:#5b625c; --line:#e0e6e0;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;}
+  a{color:var(--green);}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px;}
+  .topbar{background:var(--green-d);}
+  .topbar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 18px;}
+  .brandmini{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;}
+  .brandmini svg{width:26px;height:26px;}
+  .lang{display:flex;flex-wrap:wrap;gap:6px;}
+  .lang a{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.4);color:#fff;}
+  .lang a.active{background:var(--mint);color:var(--green-d);border-color:var(--mint);}
+  header.hero{background:linear-gradient(160deg,var(--green),var(--green-d));color:#fff;padding:46px 0 48px;text-align:center;}
+  .mark{width:84px;height:84px;margin:0 auto 14px;display:block;}
+  header.hero h1{margin:0;font-size:40px;letter-spacing:.5px;}
+  header.hero .tag{font-size:19px;opacity:.95;margin-top:8px;}
+  .btns{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;padding:13px 22px;border-radius:999px;text-decoration:none;font-size:15px;border:1.5px solid transparent;}
+  .btn.play{background:#111;color:#fff;cursor:default;}
+  .btn.play small{display:block;font-size:10px;font-weight:500;opacity:.8;line-height:1.1;}
+  .btn.play .pt{font-size:11px;background:var(--amber);color:#fff;padding:2px 7px;border-radius:999px;margin-inline-start:4px;}
+  .btn.contact{background:var(--mint);color:var(--green-d);}
+  .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);}
+  .btn svg{width:20px;height:20px;}
+  section{padding:40px 0;}
+  h2{color:var(--green);font-size:24px;margin:0 0 6px;}
+  .lead{color:var(--muted);margin:0 0 22px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;}
+  .card h3{margin:0 0 6px;font-size:17px;}
+  .card p{margin:0;color:var(--muted);font-size:14px;}
+  .steps{counter-reset:s;display:grid;gap:12px;}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;}
+  .step::before{counter-increment:s;content:counter(s);flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;}
+  .price .big{font-size:34px;font-weight:800;color:var(--green);}
+  .price .big small{font-size:16px;color:var(--muted);font-weight:500;}
+  .price .trial{display:inline-block;margin-top:8px;background:#e9f9f0;color:var(--green-d);padding:6px 14px;border-radius:999px;font-size:14px;}
+  footer{background:#0f1a15;color:#cfe8da;padding:30px 0;margin-top:20px;font-size:14px;}
+  footer a{color:#9ef3c6;}
+  footer .links{margin:10px 0;}
+  footer .links a{margin-inline-end:16px;}
+  .muted{color:var(--muted);font-size:13px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brandmini">
+      <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="48" cy="48" r="46" fill="#ffffff" fill-opacity="0.15"/>
+        <path d="M22 58c0-2 1-3 3-3h46c2 0 3 1 3 3v8c0 1-1 2-2 2h-4a6 6 0 0 1-12 0H40a6 6 0 0 1-12 0h-4c-1 0-2-1-2-2v-8z" fill="#fff"/>
+        <path d="M28 55l5-11c.6-1.4 1.9-2 3-2h20c1.3 0 2.4.7 3 2l5 11H28z" fill="#74F3AF"/>
+        <path d="M66 20c-6 0-11 5-11 11 0 8 11 18 11 18s11-10 11-18c0-6-5-11-11-11z" fill="#B65C00"/>
+        <circle cx="66" cy="31" r="4.2" fill="#fff"/>
+      </svg>
+      Lagta
+    </div>
+    <div class="lang">
+      <a href="index.html">العربية</a>
+      <a href="en.html">English</a>
+      <a href="hi.html">हिन्दी</a>
+      <a href="ur.html" class="active">اردو</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="mark" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="48" cy="48" r="46" fill="#ffffff" fill-opacity="0.12"/>
+      <path d="M22 58c0-2 1-3 3-3h46c2 0 3 1 3 3v8c0 1-1 2-2 2h-4a6 6 0 0 1-12 0H40a6 6 0 0 1-12 0h-4c-1 0-2-1-2-2v-8z" fill="#ffffff"/>
+      <path d="M28 55l5-11c.6-1.4 1.9-2 3-2h20c1.3 0 2.4.7 3 2l5 11H28z" fill="#74F3AF"/>
+      <circle cx="34" cy="66" r="4" fill="#00552f"/>
+      <circle cx="62" cy="66" r="4" fill="#00552f"/>
+      <path d="M66 20c-6 0-11 5-11 11 0 8 11 18 11 18s11-10 11-18c0-6-5-11-11-11z" fill="#B65C00"/>
+      <circle cx="66" cy="31" r="4.2" fill="#fff"/>
+    </svg>
+    <h1>Lagta</h1>
+    <div class="tag">صحیح سواری کی پیشکش خودکار قبول کریں — اپنے اصولوں سے</div>
+    <div class="btns">
+      <span class="btn play" role="button" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="#74F3AF" aria-hidden="true"><path d="M3 2.5v19l16-9.5z"/></svg>
+        <span>Google Play<small>جلد آ رہا ہے</small></span>
+        <span class="pt">جلد</span>
+      </span>
+      <a class="btn contact" href="mailto:lagta.app@gmail.com">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 7L4 6.5V6l8 4.5L20 6v.5z"/></svg>
+        رابطہ کریں
+      </a>
+      <a class="btn ghost" href="#how">یہ کیسے کام کرتا ہے</a>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <h2>یہ کیسے کام کرتا ہے</h2>
+    <p class="lead">ایک بار اپنے اصول طے کریں، اور Lagta صحیح سواری تیزی سے پکڑ لے گا۔</p>
+    <div class="steps">
+      <div class="step"><div><strong>اپنے اصول طے کریں۔</strong> کم از کم کرایہ، اور مسافر تک پہنچنے کا زیادہ سے زیادہ فاصلہ یا وقت۔</div></div>
+      <div class="step"><div><strong>خودکار قبولیت چالو کریں۔</strong> Lagta آپ کی ڈرائیور ایپ میں آنے والی پیشکشیں دیکھتا ہے۔</div></div>
+      <div class="step"><div><strong>سواری پکڑیں۔</strong> جب کوئی پیشکش آپ کے اصولوں سے ملتی ہے، تو یہ پل بھر میں آپ کے لیے Accept دبا دیتا ہے۔</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Lagta کیوں</h2>
+    <div class="grid">
+      <div class="card"><h3>آسان، آپ کی زبان میں</h3><p>ڈرائیوروں کے لیے بنایا گیا — عربی، انگریزی، ہندی یا اردو میں صاف اور آسان انٹرفیس۔</p></div>
+      <div class="card"><h3>کنٹرول آپ کے ہاتھ میں</h3><p>جب چاہیں خودکار قبولیت چالو یا بند کریں؛ اصول آپ کے ہیں۔</p></div>
+      <div class="card"><h3>کئی اصول</h3><p>ایک مرکزی اصول اور متبادل اصول، ترتیب سے آزمائے جاتے ہیں جب تک سواری قبول نہ ہو۔</p></div>
+      <div class="card"><h3>رازداری کا احترام</h3><p>کوئی اسکرین ریکارڈنگ نہیں، اور نام، پتے یا مقام جمع نہیں کیے جاتے۔</p></div>
+      <div class="card"><h3>کوئی اشتہار نہیں</h3><p>بالکل صاف تجربہ، بغیر پریشان کرنے والے اشتہارات کے۔</p></div>
+      <div class="card"><h3>تیز</h3><p>یہ پیشکش پڑھ کر ایک سیکنڈ سے بھی کم میں جواب دیتا ہے۔</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>قیمت</h2>
+    <div class="price">
+      <div class="big">3 JOD <small>/ ماہانہ</small></div>
+      <div class="trial">14 دن کی مفت آزمائش</div>
+      <p class="muted" style="margin-top:14px;">کوڈ یا دستیاب ادائیگی کے طریقے سے فعال کریں۔ اردن اور سعودی عرب کے ڈرائیوروں کے لیے — Google Play قیمت آپ کی کرنسی میں دکھاتا ہے۔</p>
+    </div>
+  </div>
+</section>
+
+<section id="get">
+  <div class="wrap">
+    <h2>ایپ حاصل کریں</h2>
+    <p class="lead">جلد ہی Google Play پر۔</p>
+    <div class="btns" style="justify-content:flex-start;">
+      <span class="btn play" role="button" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="#74F3AF" aria-hidden="true"><path d="M3 2.5v19l16-9.5z"/></svg>
+        <span>Google Play<small>جلد آ رہا ہے</small></span>
+      </span>
+      <a class="btn contact" href="mailto:lagta.app@gmail.com">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 7L4 6.5V6l8 4.5L20 6v.5z"/></svg>
+        رابطہ کریں
+      </a>
+    </div>
+    <p class="muted" style="margin-top:14px;">سوالات یا ایکٹیویشن کوڈ کے لیے: <a href="mailto:lagta.app@gmail.com">lagta.app@gmail.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Lagta</strong></div>
+    <div class="links">
+      <a href="privacy-en.html">رازداری کی پالیسی (English)</a>
+      <a href="terms-en.html">استعمال کی شرائط (English)</a>
+      <a href="index.html">العربية</a>
+    </div>
+    <div class="muted" style="color:#9fb8ac;">
+      Lagta ایک آزاد ٹول ہے، کسی ٹرانسپورٹ یا رائیڈ ہیلنگ سروس سے وابستہ نہیں۔
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

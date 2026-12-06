@@ -16,10 +16,10 @@
   a{color:var(--green);}
   .wrap{max-width:900px;margin:0 auto;padding:0 18px;}
   .topbar{background:var(--green-d);}
-  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;}
+  .topbar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 18px;}
   .brandmini{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;}
   .brandmini svg{width:26px;height:26px;}
-  .lang{display:flex;gap:6px;}
+  .lang{display:flex;flex-wrap:wrap;gap:6px;}
   .lang a{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.4);color:#fff;}
   .lang a.active{background:var(--mint);color:var(--green-d);border-color:var(--mint);}
   header.hero{background:linear-gradient(160deg,var(--green),var(--green-d));color:#fff;padding:46px 0 48px;text-align:center;}
@@ -72,6 +72,8 @@
     <div class="lang">
       <a href="index.html">العربية</a>
       <a href="en.html" class="active">English</a>
+      <a href="hi.html">हिन्दी</a>
+      <a href="ur.html">اردو</a>
     </div>
   </div>
 </div>
@@ -120,7 +122,7 @@
   <div class="wrap">
     <h2>Why Lagta</h2>
     <div class="grid">
-      <div class="card"><h3>Simple, Arabic-first</h3><p>Built for drivers — a clear, easy interface with no clutter.</p></div>
+      <div class="card"><h3>Simple, in your language</h3><p>Built for drivers — a clear, easy interface in Arabic, English, Hindi or Urdu.</p></div>
       <div class="card"><h3>You stay in control</h3><p>Turn auto-accept on and off whenever you want; the rules are yours.</p></div>
       <div class="card"><h3>Multiple rules</h3><p>A main rule and backup rules, tried in order until a ride is accepted.</p></div>
       <div class="card"><h3>Privacy-respecting</h3><p>No screen recording, and no collection of names, addresses, or locations.</p></div>
@@ -136,7 +138,7 @@
     <div class="price">
       <div class="big">3 JOD <small>/ per month</small></div>
       <div class="trial">14-day free trial</div>
-      <p class="muted" style="margin-top:14px;">Activate with a code or the available payment method.</p>
+      <p class="muted" style="margin-top:14px;">Activate with a code or the available payment method. For drivers in Jordan and Saudi Arabia — Google Play shows the price in your currency.</p>
     </div>
   </div>
 </section>
