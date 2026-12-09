@@ -172,7 +172,24 @@ p{margin:0;}
   background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
   background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent);-webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent);}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:3rem;}
-.hero h1{font-size:var(--fs-display);font-weight:800;}
+.hero h1{font-size:calc(var(--fs-display) * 1.25);font-weight:800;line-height:1.05;letter-spacing:-.035em;
+  text-shadow:0 2px 40px rgba(116,243,175,.12);}
+:lang(ar) .hero h1,:lang(ur) .hero h1{letter-spacing:0;line-height:1.3;}
+:lang(ur) .hero h1{line-height:1.75;}
+.hero h1 .grad{position:relative;display:inline-block;white-space:nowrap;padding-bottom:.08em;
+  background:linear-gradient(100deg,var(--mint-400) 0%,#3ee39a 25%,var(--amber-400) 50%,#3ee39a 75%,var(--mint-400) 100%);
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gradmove 6s linear infinite;filter:drop-shadow(0 0 28px rgba(116,243,175,.35));}
+.hero h1 .grad::after{content:"";position:absolute;inset-inline:2%;bottom:-.02em;height:.09em;border-radius:1em;
+  background:linear-gradient(90deg,var(--mint-400),var(--amber-400));transform-origin:left;transform:scaleX(0);
+  animation:swoosh 1.1s cubic-bezier(.65,0,.35,1) .7s forwards;box-shadow:0 0 18px rgba(116,243,175,.6);}
+[dir=rtl] .hero h1 .grad::after{transform-origin:right;}
+.hero h1.in{animation:pop 1s cubic-bezier(.2,.8,.2,1) both;}
+@keyframes gradmove{to{background-position:-200% center;}}
+@keyframes swoosh{to{transform:scaleX(1);}}
+@keyframes pop{from{letter-spacing:.02em;filter:blur(8px);}to{filter:none;}}
+:lang(ar) .hero h1.in,:lang(ur) .hero h1.in{animation-name:popfade;}
+@keyframes popfade{from{filter:blur(8px);}to{filter:none;}}
 .hero .sub{font-size:clamp(1.05rem,1rem + .4vw,1.3rem);color:var(--on-dark-2);margin:1.4rem 0 2.2rem;max-width:34ch;}
 .hero-visual{position:relative;display:grid;place-items:center;}
 .orb{position:absolute;border-radius:50%;filter:blur(60px);z-index:-1;animation:float 9s ease-in-out infinite;}
@@ -388,6 +405,7 @@ p{margin:0;}
   .hero .wrap,.how,.price-wrap,.race-grid{grid-template-columns:1fr;}
   .hero .wrap{text-align:center;}
   .hero .sub{margin-inline:auto;}
+  .hero h1 .grad{white-space:normal;}
   .hero .btn-row,.hero .chips{justify-content:center;}
   .hero-visual{margin-top:1.5rem;}
   .how .phone{margin-inline:auto;order:-1;}
