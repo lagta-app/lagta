@@ -110,7 +110,7 @@
     "Trip history and daily earnings",
     "No ads. Cancel anytime."
   ],
-  "price_fine": "Activate with a code or through Google Play.",
+  "price_fine": "Subscribe through Google Play.",
   "faq_eyebrow": "FAQ",
   "faq_title": "Questions drivers ask",
   "faq": [
@@ -136,7 +136,7 @@
     ],
     [
       "How do I pay?",
-      "After the free trial, subscribe through Google Play or activate with a code: 3 JOD a month in Jordan, 15 SAR in Saudi Arabia."
+      "After the free trial, subscribe through Google Play: 3 JOD a month in Jordan, 15 SAR in Saudi Arabia."
     ],
     [
       "Which phones are supported?",
@@ -144,8 +144,8 @@
     ]
   ],
   "get_title": "Your next good ride is <span class=\"grad\">already on its way</span>",
-  "get_sub": "Lagta is coming soon to Google Play. Contact us to get it early or to ask for an activation code.",
-  "get_email": "Questions or activation codes:",
+  "get_sub": "Lagta is coming soon to Google Play. Contact us to get it early.",
+  "get_email": "Questions? Email us:",
   "footer_label": "Footer",
   "privacy": "Privacy policy",
   "privacy_href": "privacy-en.html",
