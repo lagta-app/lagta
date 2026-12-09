@@ -243,6 +243,10 @@ p{margin:0;}
 .lane .done svg{width:.9rem;height:.9rem;}
 .lane.finished .done{opacity:1;transform:none;}
 .lane.us.finished b{text-shadow:0 0 12px rgba(116,243,175,.8);}
+.lane.them .done{background:#e5484d;color:#fff;box-shadow:0 0 16px rgba(229,72,77,.75);}
+.lane.them .track i{transition-property:width,background-color;}
+.lane.them.finished .track i{background:repeating-linear-gradient(-45deg,#e5484d 0 8px,#c93a3f 8px 16px);animation:none;box-shadow:0 0 14px rgba(229,72,77,.55);}
+.lane.them.finished b{color:#ff7b7f;}
 @keyframes race{to{width:var(--w);}}
 .vs{width:100%;border-collapse:collapse;margin-top:1.6rem;font-size:.92rem;}
 .vs th{font-size:.8rem;color:var(--on-dark-2);font-weight:600;text-align:center;padding:.4rem;}
