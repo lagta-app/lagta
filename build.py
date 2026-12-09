@@ -19,7 +19,7 @@ def file_version(name):
     return hashlib.sha1((HERE / "assets" / name).read_bytes()).hexdigest()[:8]
 
 
-VERSIONS = {"css_v": file_version("lagta.css"), "js_v": file_version("lagta.js")}
+VERSIONS = {"css_v": file_version("lagta.css"), "js_v": file_version("lagta.js"), "icon_v": file_version("icon.svg")}
 
 PAGES = [
     # lang, dir, output, strings file, screenshot set, Google Fonts families
