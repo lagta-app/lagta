@@ -44,6 +44,58 @@
     }
   }
 
+  // speed race: bars fill at the true proportional pace (0.10 s vs 0.28 s, slowed 10x so eyes can follow),
+  // timers count up to the measured values; replays while visible
+  var race = document.querySelector('.race');
+  if (race) {
+    var lanes = Array.prototype.slice.call(race.querySelectorAll('.lane'));
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var visible = false, running = false;
+    function fmt(lane, v) {
+      var b = lane.querySelector('.timer'), f = b.getAttribute('data-final');
+      b.textContent = f.replace(/\d+\.\d+/, v.toFixed(2));
+    }
+    function finalState() {
+      lanes.forEach(function (l) {
+        var bar = l.querySelector('.track i');
+        bar.style.transition = 'none'; bar.style.width = bar.getAttribute('data-w') + '%';
+        fmt(l, parseFloat(l.querySelector('.timer').getAttribute('data-final').match(/\d+\.\d+/)[0]));
+        l.classList.add('finished');
+      });
+    }
+    function run() {
+      if (running) return; running = true;
+      lanes.forEach(function (l) {
+        var bar = l.querySelector('.track i');
+        l.classList.remove('finished');
+        bar.style.transition = 'none'; bar.style.width = '0%'; fmt(l, 0);
+      });
+      void race.offsetWidth;
+      var start = performance.now();
+      lanes.forEach(function (l) {
+        var bar = l.querySelector('.track i'), t = parseFloat(bar.getAttribute('data-t'));
+        bar.style.transition = 'width ' + t + 's linear'; bar.style.width = bar.getAttribute('data-w') + '%';
+      });
+      var maxT = Math.max.apply(null, lanes.map(function (l) { return parseFloat(l.querySelector('.track i').getAttribute('data-t')); }));
+      (function tick(now) {
+        var el = (now - start) / 1000;
+        lanes.forEach(function (l) {
+          var t = parseFloat(l.querySelector('.track i').getAttribute('data-t'));
+          var final = parseFloat(l.querySelector('.timer').getAttribute('data-final').match(/\d+\.\d+/)[0]);
+          fmt(l, Math.min(el / t, 1) * final);
+          if (el >= t) l.classList.add('finished');
+        });
+        if (el < maxT) requestAnimationFrame(tick);
+        else setTimeout(function () { running = false; if (visible) run(); }, 2600);
+      })(start);
+    }
+    if (still || !('IntersectionObserver' in window)) finalState();
+    else new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible) run();
+    }, { threshold: 0.4 }).observe(race);
+  }
+
   // close the language menu when clicking elsewhere
   document.addEventListener('click', function (e) {
     document.querySelectorAll('details.lang[open]').forEach(function (d) {

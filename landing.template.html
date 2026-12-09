@@ -97,8 +97,8 @@ ${alternates}
     </div>
     <div class="race card reveal" style="--d:.1s">
       <div class="race-head"><span>${race_label}</span><span class="x">${race_x}</span></div>
-      <div class="lane us"><span class="who">${logo}${brand}</span><div class="track"><i style="--w:36%;--t:1s"></i></div><b>${race_us}</b></div>
-      <div class="lane them"><span class="who"><span class="ghost-logo"></span>${race_them_name}</span><div class="track"><i style="--w:100%;--t:2.8s"></i></div><b>${race_them}</b></div>
+      <div class="lane us"><span class="who">${logo}${brand}</span><div class="track"><i data-w="36" data-t="1"></i></div><b class="timer" data-final="${race_us}">${race_us}</b><span class="done">${i_check}</span></div>
+      <div class="lane them"><span class="who"><span class="ghost-logo" aria-hidden="true"><i></i></span>${race_them_name}</span><div class="track"><i data-w="100" data-t="2.8"></i></div><b class="timer" data-final="${race_them}">${race_them}</b><span class="done"></span></div>
       <table class="vs">
         <thead><tr><th></th><th>${brand}</th><th>${race_them_name}</th></tr></thead>
         <tbody>
