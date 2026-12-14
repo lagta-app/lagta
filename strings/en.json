@@ -12,8 +12,7 @@
   "cta_trial": "Start your free trial",
   "cta_contact": "Contact us",
   "cta_sticky": "Start free — 14 days",
-  "soon": "coming soon",
-  "soon_on": "Coming soon on",
+  "store_get": "Get it on",
   "hero_eyebrow": "For ride drivers in Jordan &amp; Saudi Arabia",
   "hero_title": "Catch the right ride <span class=\"grad\">in a blink</span>",
   "hero_sub": "Lagta watches ride offers in your driver app and taps Accept for you, only when the offer matches your rules: fare, distance and time.",
@@ -144,7 +143,7 @@
     ]
   ],
   "get_title": "Your next good ride is <span class=\"grad\">already on its way</span>",
-  "get_sub": "Lagta is coming soon to Google Play. Contact us to get it early.",
+  "get_sub": "Install Lagta from Google Play. The first 14 days are free.",
   "get_email": "Questions? Email us:",
   "footer_label": "Footer",
   "privacy": "Privacy policy",
